@@ -1,3 +1,6 @@
+
+/* Submission: Mishita Khurana*/
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -62,8 +65,13 @@ Integration by hand (output needed to normalise function when plotting)
 ###################
 */ 
 double FiniteFunction::integrate(int Ndiv){ //private
-  //ToDo write an integrator
-  return -99;  
+  double dx = (m_RMax-m_RMin)/Ndiv;
+  double sum = 0.0;
+  for (int i=0; i<Ndiv; i++){
+    double x = m_RMin + (i+.5)*dx;
+    sum += this->callFunction(x) * dx;
+  }
+  return sum;  
 }
 double FiniteFunction::integral(int Ndiv) { //public
   if (Ndiv <= 0){
